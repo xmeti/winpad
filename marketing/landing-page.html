@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WinPad — Free, Open-Source iPad Second Monitor for Windows</title>
+<meta name="description" content="Turn your iPad into a free wireless second monitor for Windows. Open source, self-hosted, native resolution up to 120Hz, ~30-60ms latency. No subscription, ever.">
+<meta name="keywords" content="ipad second monitor windows, duet display alternative, astropad alternative, free wireless monitor ipad, open source screen sharing, spacedesk alternative, ipad extended display gaming">
+<link rel="canonical" href="https://xmeti.github.io/winpad/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="WinPad — Free, Open-Source iPad Second Monitor for Windows">
+<meta property="og:description" content="Use your iPad as a wireless second monitor for Windows — free forever, open source, self-hosted. Native resolution, up to 120Hz, ~30-60ms latency.">
+<meta property="og:url" content="https://xmeti.github.io/winpad/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="WinPad — Free, Open-Source iPad Second Monitor for Windows">
+<meta name="twitter:description" content="Turn your iPad into a wireless second monitor for Windows. Free forever, open source, self-hosted. Up to 120Hz, ~30-60ms latency.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "WinPad",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Windows 10, Windows 11",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Free, open-source, self-hosted tool that turns an iPad into a wireless second monitor for Windows using WebRTC and hardware H.264 encoding.",
+  "url": "https://xmeti.github.io/winpad/",
+  "downloadUrl": "https://github.com/xmeti/winpad/releases/latest",
+  "author": { "@type": "Person", "name": "Mehdi Bazzi", "url": "https://github.com/xmeti" },
+  "license": "https://opensource.org/licenses/MIT"
+}
+</script>
+<style>
+  :root {
+    --bg: #05060a;
+    --panel: #0b0d14;
+    --border: #1c2030;
+    --cyan: #4cc2ff;
+    --green: #33d17a;
+    --red: #f0455c;
+    --orange: #f7931a;
+    --text: #e6e9f0;
+    --muted: #8a90a6;
+    --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.6;
+  }
+  a { color: var(--cyan); }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+  header.hero {
+    padding: 88px 0 56px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    background:
+      radial-gradient(circle at 50% 0%, rgba(76,194,255,0.10), transparent 60%);
+  }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--mono); font-size: 12px; letter-spacing: .04em;
+    color: var(--green); border: 1px solid var(--border); border-radius: 999px;
+    padding: 5px 12px; margin-bottom: 22px; text-transform: uppercase;
+  }
+  .badge::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
+  h1 {
+    font-size: clamp(28px, 5vw, 44px);
+    line-height: 1.2; margin: 0 0 18px; font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  h1 .accent { color: var(--cyan); }
+  .sub { color: var(--muted); font-size: 18px; max-width: 620px; margin: 0 auto 34px; }
+  .cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    font-family: var(--mono); font-weight: 600; font-size: 14px;
+    padding: 13px 22px; border-radius: 8px; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px; border: 1px solid transparent;
+  }
+  .btn-primary { background: var(--cyan); color: #04121c; }
+  .btn-secondary { background: transparent; color: var(--text); border-color: var(--border); }
+  .btn-donate { background: var(--orange); color: #201200; }
+  section { padding: 56px 0; border-bottom: 1px solid var(--border); }
+  h2 {
+    font-size: 13px; text-transform: uppercase; letter-spacing: .08em;
+    color: var(--cyan); font-family: var(--mono); margin: 0 0 22px;
+  }
+  h2::before { content: '// '; color: var(--muted); }
+  .lede { font-size: 16px; color: var(--text); max-width: 700px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; margin-top: 24px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+    padding: 20px;
+  }
+  .card h3 { margin: 0 0 8px; font-size: 15px; color: var(--text); }
+  .card p { margin: 0; color: var(--muted); font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 14px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+  th { font-family: var(--mono); color: var(--cyan); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+  td.win { color: var(--green); font-family: var(--mono); }
+  td.lose { color: var(--muted); }
+  .diagram {
+    font-family: var(--mono); font-size: 12px; color: var(--muted);
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+    padding: 18px; overflow-x: auto; white-space: pre;
+  }
+  .security {
+    background: rgba(240,69,92,0.06); border: 1px solid rgba(240,69,92,0.35);
+    border-radius: 10px; padding: 18px 20px;
+  }
+  .security h2 { color: var(--red); }
+  details {
+    border-bottom: 1px solid var(--border); padding: 16px 0;
+  }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { color: var(--muted); margin: 10px 0 0; }
+  footer { text-align: center; padding: 40px 0; color: var(--muted); font-size: 13px; }
+  footer a { color: var(--muted); text-decoration: underline; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="badge">Free forever &middot; MIT licensed</div>
+    <h1>Use your iPad as a <span class="accent">free wireless second monitor</span> for Windows</h1>
+    <p class="sub">Open-source, self-hosted alternative to Duet Display and Astropad. Native iPad resolution, up to 120Hz, ~30&ndash;60ms glass-to-glass latency &mdash; no subscription, no account, ever.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://github.com/xmeti/winpad/releases/latest">&#8595; Download WinPad-Setup.exe</a>
+      <a class="btn btn-secondary" href="https://github.com/xmeti/winpad/releases/latest">Portable .zip</a>
+      <a class="btn btn-secondary" href="https://github.com/xmeti/winpad">View source on GitHub</a>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>why winpad</h2>
+    <p class="lede">Commercial tools like Duet Display and Astropad solve this well, but they're closed-source and subscription-based. WinPad is free forever, self-hosted, and built for one demanding use case &mdash; an extra monitor for PC gaming, where every millisecond of latency matters.</p>
+    <div class="grid">
+      <div class="card"><h3>Free, and it stays free</h3><p>Self-hosted, MIT-licensed. No account, no license key, no server costs, not now, not later.</p></div>
+      <div class="card"><h3>Genuinely low-latency</h3><p>Hardware H.264 (NVENC) straight from the GPU, ~30&ndash;60ms glass-to-glass on a healthy home Wi-Fi network.</p></div>
+      <div class="card"><h3>Native resolution, up to 120Hz</h3><p>Extend mode targets your iPad's exact panel resolution and refresh rate &mdash; no letterboxing, no scaling.</p></div>
+      <div class="card"><h3>Nothing to install on the iPad</h3><p>The receiver is a page in Safari. Add it to your Home Screen once, done.</p></div>
+      <div class="card"><h3>True extend, not mirror</h3><p>A virtual display driver gives Windows a real second desktop &mdash; its own space, not a copy of your screen.</p></div>
+      <div class="card"><h3>It finds itself</h3><p>mDNS means you bookmark <code>winpad.local</code> once and it survives your router handing out a new IP.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>how it works</h2>
+    <div class="diagram">Windows PC                                              iPad
++-------------------------------------------+   Wi-Fi    +--------------+
+| DXGI Desktop Duplication (screen grab)     |            |              |
+|         |                                  |            |   Safari     |
+|         v                                  |            |  (WebRTC     |
+| NVENC / hardware H.264 encode              |  WebRTC    |   video      |
+|         |                                  |----------->|   fullscreen)|
+|         v                                  |            |              |
+| aiohttp + aiortc (signaling + transport)   |            |              |
++-------------------------------------------+            +--------------+</div>
+    <p class="lede" style="margin-top:18px">No Mac, no Xcode, no MFi licensing &mdash; the iPad side runs entirely in Safari over Wi-Fi using WebRTC, which is what makes an open-source project like this possible in the first place.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>winpad vs the alternatives</h2>
+    <table>
+      <tr><th>Tool</th><th>Price</th><th>Open source</th><th>Native iPad resolution</th><th>120Hz</th></tr>
+      <tr><td>WinPad</td><td class="win">Free forever</td><td class="win">Yes</td><td class="win">Yes</td><td class="win">Yes</td></tr>
+      <tr><td>Duet Display</td><td class="lose">Subscription</td><td class="lose">No</td><td class="lose">No</td><td class="lose">No</td></tr>
+      <tr><td>Astropad Studio</td><td class="lose">Paid</td><td class="lose">No</td><td class="lose">No</td><td class="lose">No</td></tr>
+      <tr><td>Luna Display</td><td class="lose">Paid + dongle</td><td class="lose">No</td><td class="lose">No</td><td class="lose">No</td></tr>
+      <tr><td>spacedesk</td><td class="win">Free</td><td class="lose">No</td><td class="lose">No</td><td class="lose">No</td></tr>
+      <tr><td>Deskreen</td><td class="win">Free</td><td class="win">Yes</td><td class="lose">No</td><td class="lose">No</td></tr>
+    </table>
+    <p class="lede" style="margin-top:16px;font-size:13px;color:var(--muted)">Feature comparison based on each project's published docs as of July 2026 &mdash; verify against current versions before relying on it for a purchase decision.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>supported ipad models</h2>
+    <table>
+      <tr><th>Model</th><th>Native resolution</th><th>Max refresh</th></tr>
+      <tr><td>iPad Pro 13" (M4/M5)</td><td>2752 &times; 2064</td><td>120Hz</td></tr>
+      <tr><td>iPad Pro 11" (M4/M5)</td><td>2420 &times; 1668</td><td>120Hz</td></tr>
+      <tr><td>iPad Air 13" (M2)</td><td>2732 &times; 2048</td><td>60Hz</td></tr>
+      <tr><td>iPad Air 11" (M2)</td><td>2360 &times; 1640</td><td>60Hz</td></tr>
+      <tr><td>iPad (10th/11th gen)</td><td>2360 &times; 1640</td><td>60Hz</td></tr>
+      <tr><td>iPad mini (A17 Pro)</td><td>2266 &times; 1488</td><td>60Hz</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="security" style="margin:56px 24px;border-radius:12px;">
+  <div class="wrap" style="padding:0">
+    <h2>security note</h2>
+    <p class="lede">There's no authentication by default &mdash; anyone on your LAN who reaches the printed URL can connect. This is a deliberate trade-off for a same-home tool, not an oversight. Only run WinPad on a trusted private network, keep the firewall rule scoped to Private, and never port-forward it to the public internet.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>faq</h2>
+    <details open>
+      <summary>Can I really use an iPad as a second monitor for free?</summary>
+      <p>Yes. WinPad is MIT-licensed and self-hosted &mdash; no subscription, no license key, no server that could start charging later.</p>
+    </details>
+    <details>
+      <summary>Does this need a USB cable?</summary>
+      <p>No. It runs entirely over Wi-Fi using WebRTC. Apple's MFi accessory licensing, required for USB-based tools, isn't available to an independent open-source project.</p>
+    </details>
+    <details>
+      <summary>How much latency should I expect?</summary>
+      <p>Roughly 30&ndash;60ms glass-to-glass on a healthy home Wi-Fi network, thanks to hardware H.264 encoding (NVENC) on the PC and hardware decoding (VideoToolbox) on the iPad.</p>
+    </details>
+    <details>
+      <summary>Do I need an NVIDIA GPU?</summary>
+      <p>It's required for the hardware encoding path this project is tuned for. Other GPUs can fall back to software encoding, at a real latency/quality cost.</p>
+    </details>
+    <details>
+      <summary>Will this work on Android tablets?</summary>
+      <p>The receiver is a standard WebRTC web page, so any modern browser supporting <code>RTCPeerConnection</code> should work &mdash; it's only been built and tested against Safari on iPadOS.</p>
+    </details>
+  </div>
+</section>
+
+<section style="border-bottom:none">
+  <div class="wrap" style="text-align:center">
+    <h2 style="justify-content:center">get started</h2>
+    <p class="lede" style="margin:0 auto 28px">Download the installer, or grab the portable .zip if you'd rather not install anything.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://github.com/xmeti/winpad/releases/latest">&#8595; WinPad-Setup.exe</a>
+      <a class="btn btn-secondary" href="https://github.com/xmeti/winpad/releases/latest">&#8595; WinPad-Portable.zip</a>
+      <a class="btn btn-donate" href="https://donatr.ee/xmeti">&#9825; Buy the author a coffee</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Generated by <a href="https://github.com/xmeti">Mehdi Bazzi</a> &middot; <a href="https://github.com/xmeti/winpad">Source on GitHub</a> &middot; MIT License
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,10 @@
+aiortc
+aiohttp
+dxcam
+opencv-python-headless
+psutil
+qrcode
+pywin32
+zeroconf
+pystray
+Pillow

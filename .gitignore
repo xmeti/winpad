@@ -1,0 +1,28 @@
+# Virtual environment (machine-specific binaries; anyone cloning this
+# creates their own with `python -m venv sender/.venv` + pip install -r
+# sender/requirements.txt)
+sender/.venv/
+__pycache__/
+*.pyc
+
+# Packaged installer/portable-distribution build output (large binaries:
+# a trimmed venv copy, WinPad-Setup.exe, WinPad-Portable.zip). Rebuildable
+# from source via dist_build/package_dist.py + dist_build/WinPad.iss --
+# not meant to live in git.
+dist_build/
+
+# Local run artifacts / diagnostics -- useful on the machine that made them,
+# meaningless (and occasionally leak local IPs/paths) to anyone else
+*.log
+*_log.txt
+
+# Windows shortcuts are absolute-path, machine-specific launchers
+*.lnk
+
+# Private dev notes: personal debugging narrative, home-network IPs, etc.
+# -- not meant for a public repo. Keep it locally, out of git.
+Instructions.md
+
+# OS noise
+Thumbs.db
+.DS_Store
