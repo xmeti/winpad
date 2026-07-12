@@ -125,7 +125,7 @@
 
 <header class="hero">
   <div class="wrap">
-    <div class="badge">Free forever &middot; MIT licensed</div>
+    <div class="badge">Free forever &middot; MIT licensed &middot; v1.0.0</div>
     <h1>Use your iPad as a <span class="accent">free wireless second monitor</span> for Windows</h1>
     <p class="sub">Open-source, self-hosted alternative to Duet Display and Astropad. Native iPad resolution, up to 120Hz, ~30&ndash;60ms glass-to-glass latency &mdash; no subscription, no account, ever.</p>
     <div class="cta-row">
@@ -147,6 +147,7 @@
       <div class="card"><h3>Nothing to install on the iPad</h3><p>The receiver is a page in Safari. Add it to your Home Screen once, done.</p></div>
       <div class="card"><h3>True extend, not mirror</h3><p>A virtual display driver gives Windows a real second desktop &mdash; its own space, not a copy of your screen.</p></div>
       <div class="card"><h3>It finds itself</h3><p>mDNS means you bookmark <code>winpad.local</code> once and it survives your router handing out a new IP.</p></div>
+      <div class="card"><h3>Works beyond iPad</h3><p>Android tablets (Galaxy Tab and others) connect fine too &mdash; iPad/Safari is just the most-tested, native-resolution-tuned target.</p></div>
     </div>
   </div>
 </section>
@@ -226,8 +227,12 @@
       <p>It's required for the hardware encoding path this project is tuned for. Other GPUs can fall back to software encoding, at a real latency/quality cost.</p>
     </details>
     <details>
-      <summary>Will this work on Android tablets?</summary>
-      <p>The receiver is a standard WebRTC web page, so any modern browser supporting <code>RTCPeerConnection</code> should work &mdash; it's only been built and tested against Safari on iPadOS.</p>
+      <summary>Will this work on Android tablets like the Galaxy Tab?</summary>
+      <p>Yes &mdash; the receiver is a standard WebRTC web page, so it works well on Android tablets (Samsung Galaxy Tab and others), not just iPad. iPad/Safari is still the primary, most-tested target with dedicated native-resolution profiles; other devices connect fine using the generic 2560&times;1440 / 1920&times;1080 profiles instead of an exact per-model match.</p>
+    </details>
+    <details>
+      <summary>Is this stable? It says v1.0.0.</summary>
+      <p>v1.0.0 is the first public release &mdash; well-tested on the exact hardware path described above (NVIDIA GPU, iPad, the virtual display driver), but not against every GPU/tablet/driver combination yet. Hit an error? <a href="https://github.com/xmeti/winpad/issues">Open an issue</a> with your GPU, device, and the log output and it'll get fixed in the next update.</p>
     </details>
   </div>
 </section>

@@ -26,3 +26,6 @@ Instructions.md
 # OS noise
 Thumbs.db
 .DS_Store
+
+# Output of publish-to-github.ps1 -- local run log, not meant for the repo
+publish-log.txt

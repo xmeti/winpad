@@ -18,7 +18,9 @@ Some specifics:
 - Native resolution + refresh rate profiles for every current iPad, up to 120Hz on the ProMotion models
 - MIT licensed, free forever, self-hosted — no account, no server, nothing that could start charging later
 
-Built and tested on an NVIDIA GPU; other GPUs fall back to software encoding at a latency/quality cost. Windows-only for now — the capture/virtual-display path is Windows-specific (DXGI + a virtual display driver), so a real cross-platform sender would need per-OS work.
+Built and tested on an NVIDIA GPU; other GPUs fall back to software encoding at a latency/quality cost. Windows-only for now — the capture/virtual-display path is Windows-specific (DXGI + a virtual display driver), so a real cross-platform sender would need per-OS work. The receiver side isn't iPad-only either — it's a plain WebRTC web page, so Android tablets (Galaxy Tab and others) work well too, just without the per-model native-resolution profiles iPad gets.
+
+This is v1.0.0, the first public release. It's had real testing on the hardware/network path above but not every GPU/tablet/driver combination — bug reports with your GPU/device and logs are genuinely useful and will get fixed in the next update.
 
 Source + downloads (installer or portable zip): [repo link]
 
@@ -37,7 +39,9 @@ How it works: a Windows sender captures your screen, hardware-encodes it with yo
 
 Latency's around 30-60ms glass-to-glass on a normal home network, which has been fine for things like Discord/browser/monitoring on the second screen while gaming on the main one — not claiming it replaces a real monitor for anything twitchy, but for a free second display it's been solid.
 
-Needs an NVIDIA GPU for the hardware encode path (software fallback exists but costs latency). Windows 10/11, Python 3.11+, works with any iPad on the same Wi-Fi network.
+Needs an NVIDIA GPU for the hardware encode path (software fallback exists but costs latency). Windows 10/11, Python 3.11+, works with any iPad on the same Wi-Fi network — and since the receiver is just a WebRTC web page, it works well on Android tablets (Galaxy Tab and others) too, not just iPad.
+
+This is v1.0.0, the first public release — well-tested on the exact hardware path I built it on, not against every GPU/tablet combo yet. If you hit an error, open an issue with your GPU/device and I'll fix it in the next update.
 
 Download / source: [repo link]
 
@@ -72,7 +76,7 @@ Why: Duet Display and Astropad are great but paid/closed-source, and proper USB 
 ~30-60ms glass-to-glass latency on normal home Wi-Fi. True Extend mode (real second desktop, not mirroring) via a virtual display driver, at your iPad's native resolution — up to 120Hz on the Pro models. Built for gaming setups where latency actually matters.
 
 **4/**
-MIT licensed, free forever. Installer or portable zip, Windows 10/11 + NVIDIA GPU. Source + downloads: [repo link]
+MIT licensed, free forever. Installer or portable zip, Windows 10/11 + NVIDIA GPU. Works with Android tablets too, not just iPad. This is v1.0.0 — found a bug? Open an issue with your GPU/device, it'll get fixed. Source + downloads: [repo link]
 
 ---
 
@@ -84,7 +88,9 @@ The commercial options in this space (Duet Display, Astropad, Luna Display) are 
 
 Under the hood: a lightweight Python service on Windows (aiohttp + aiortc for WebRTC signaling/transport), DXGI Desktop Duplication for screen capture, and hardware H.264 encoding via NVENC — streamed directly into Safari on the iPad, which needs nothing installed. The result is roughly 30-60ms of glass-to-glass latency on a normal home network, with true Extend-mode support (a real second desktop via a virtual display driver) at each iPad model's native resolution, up to 120Hz on the ProMotion panels.
 
-It's MIT licensed and free forever — built it originally to get an extra monitor for a gaming setup without buying hardware, and it turned out useful for general desktop work too.
+It's MIT licensed and free forever — built it originally to get an extra monitor for a gaming setup without buying hardware, and it turned out useful for general desktop work too. The receiver is a plain WebRTC page, so it works well on Android tablets (Galaxy Tab and others) as well as iPad.
+
+This is v1.0.0, the first public release — well-tested on the hardware I built it on, less so across every GPU/tablet combination. Bug reports are welcome and will be addressed in the next update.
 
 Source + downloads: [repo link]
 

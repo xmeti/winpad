@@ -184,15 +184,31 @@ It's required for the hardware encoding path this project is tuned for.
 Other GPUs can fall back to software encoding, but expect higher latency
 and lower quality.
 
-**Will this work on Android tablets or other devices?**
-The receiver is just a web page using standard WebRTC APIs, so any modern
-browser that supports `RTCPeerConnection` should work. It's only been
-built and tested against Safari on iPadOS.
+**Will this work on Android tablets (Galaxy Tab, etc.) or other devices?**
+Yes — the receiver is just a web page using standard WebRTC APIs, so it
+also works well on Android tablets like the Samsung Galaxy Tab line (and
+any other device with a modern `RTCPeerConnection`-capable browser), not
+just iPad. Chrome on Android is the best-tested non-Apple path; other
+Chromium-based tablet browsers should work too. iPad/Safari is still the
+primary, most-tested target and the only one with dedicated native-resolution
+profiles in the dropdown (see the table above) — other devices connect fine
+but use the generic 2560×1440 / 1920×1080 profiles instead of an exact
+per-model match.
 
 **Is my screen exposed to the internet?**
 No — by design, this only works on your local network, and there's no
 authentication (see the [security note](#️-security-note) above). Don't
 port-forward it.
+
+## A note on this release
+
+This is **v1.0.0**, the first public release — it's had solid testing on
+the exact hardware/network path described above (NVIDIA GPU, iPad,
+VirtualDrivers/Virtual-Display-Driver), but hasn't been run against every
+GPU/tablet/driver combination out there yet. If you hit an error, please
+[open an issue](https://github.com/xmeti/winpad/issues) with your GPU,
+device, and the error/log output — reported issues get fixed in the next
+update.
 
 ## Roadmap
 

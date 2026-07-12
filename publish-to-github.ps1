@@ -70,10 +70,17 @@ if (-not (Test-Path ".git")) {
     git branch -M main
 }
 
+git rm --cached publish-log.txt --quiet 2>$null | Out-Null
+
 git add -A
 $pending = git status --porcelain
 if ($pending) {
-    git commit -m "WinPad: initial public release (installer + portable dist)"
+    $isFirstCommit = -not (git log -1 2>$null)
+    if ($isFirstCommit) {
+        git commit -m "WinPad: initial public release (installer + portable dist)"
+    } else {
+        git commit -m "WinPad: update docs/marketing (Android tablet support, v1.0.0 note)"
+    }
 } else {
     Write-Host "Nothing new to commit." -ForegroundColor DarkGray
 }
